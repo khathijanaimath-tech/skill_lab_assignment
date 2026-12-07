@@ -1,72 +1,183 @@
 # ROS 2 Publisher and Subscriber
 
+**Author:** Khathija Nahimath
+**Package Name:** `skill_lab_assignment`
+**Build Type:** `ament_python`
+**ROS 2 Distribution:** Humble
+
 ## 1. Introduction
-This project demonstrates communication between two ROS 2 Python nodes using a publisher and subscriber.
 
-The package is created using the ament_python build type.
+This project demonstrates communication between two Python nodes using the ROS 2 publisher-subscriber communication mechanism.
 
-## 2. Nodes
+The package is developed using the `ament_python` build type. It contains one publisher node that periodically publishes messages and one subscriber node that receives and displays those messages.
+
+Both nodes can be executed independently using `ros2 run` or launched together using a single `ros2 launch` command.
+
+## 2. Objective
+
+- Create a ROS 2 package using `ament_python`.
+- Implement a Python publisher node.
+- Implement a Python subscriber node.
+- Establish communication through a common topic.
+- Configure both nodes as ROS 2 executables.
+- Create a launch file to start both nodes simultaneously.
+
+## 3. Node Description
 
 ### Publisher Node
-- Node name: talker
+
+- **Node Name:** `talker`
+- **File:** `publisher.py`
 - Publishes messages periodically.
-- Publishes a message every 1 second.
+- Publishes one message every 1 second.
+- Uses a message counter to identify each published message.
 
 ### Subscriber Node
-- Node name: listener
-- Subscribes to messages published by the publisher.
-- Displays the received messages.
 
-## 3. Topic Details
-- Topic Name: /skill_topic
-- Message Type: std_msgs/msg/String
+- **Node Name:** `listener`
+- **File:** `subscriber.py`
+- Subscribes to the publisher's topic.
+- Receives messages using a callback function.
+- Displays received messages using the ROS 2 logger.
 
-## 4. Package Structure
-- publisher.py – Publisher node
-- subscriber.py – Subscriber node
-- skill_lab_launch.py – Launch file
-- package.xml – Package dependencies
-- setup.py – Package configuration
-- setup.cfg – Executable installation configuration
+## 4. Topic Details
 
-## 5. Build Instructions
+| Parameter | Description |
+|---|---|
+| Topic Name | `/skill_topic` |
+| Message Type | `std_msgs/msg/String` |
+| Publishing Frequency | 1 Hz |
+| Publisher Node | `talker` |
+| Subscriber Node | `listener` |
+
+## 5. Package Structure
+
+```text
+skill_lab_assignment/
+├── launch/
+│   └── skill_lab_launch.py
+├── resource/
+│   └── skill_lab_assignment
+├── skill_lab_assignment/
+│   ├── __init__.py
+│   ├── publisher.py
+│   └── subscriber.py
+├── test/
+│   ├── test_copyright.py
+│   ├── test_flake8.py
+│   └── test_pep257.py
+├── package.xml
+├── setup.cfg
+├── setup.py
+└── README.md
+```
+
+## 6. Software Requirements
+
+- Ubuntu 22.04
+- ROS 2 Humble
+- Python 3
+- colcon build tool
+- `rclpy`
+- `std_msgs`
+- `ament_python`
+
+## 7. Build Instructions
+
+Source the ROS 2 environment:
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+Navigate to the ROS 2 workspace:
 
 ```bash
 cd ~/ros2_ws
+```
+
+Build the package:
+
+```bash
 colcon build --packages-select skill_lab_assignment
+```
+
+Source the workspace:
+
+```bash
 source install/setup.bash
 ```
 
-## 6. Run Individual Nodes
+## 8. Run Individual Nodes
 
-Run the publisher:
+### Run Publisher
 
 ```bash
 ros2 run skill_lab_assignment talker
 ```
 
-Run the subscriber:
+### Run Subscriber
+
+Open another terminal, source the ROS 2 and workspace environments, and execute:
 
 ```bash
 ros2 run skill_lab_assignment listener
 ```
 
-## 7. Run Both Nodes Using Launch File
+## 9. Run Both Nodes Using Launch File
+
+The launch file starts both publisher and subscriber nodes together.
+
+Execute:
 
 ```bash
 ros2 launch skill_lab_assignment skill_lab_launch.py
 ```
 
-## 8. Verify Communication
+Both nodes run simultaneously in the same terminal.
+
+## 10. Verify Communication
+
+List available topics:
 
 ```bash
 ros2 topic list
+```
+
+Display topic information:
+
+```bash
 ros2 topic info /skill_topic
 ```
 
-## 9. Technologies Used
-- Ubuntu 22.04
-- ROS 2 Humble
-- Python
-- ament_python
-- std_msgs
+Display messages published on the topic:
+
+```bash
+ros2 topic echo /skill_topic
+```
+
+## 11. Sample Execution Output
+
+**Publisher Output:**
+
+```text
+Publishing: Hello from ROS 2! Message 0
+Publishing: Hello from ROS 2! Message 1
+Publishing: Hello from ROS 2! Message 2
+```
+
+**Subscriber Output:**
+
+```text
+Received: Hello from ROS 2! Message 0
+Received: Hello from ROS 2! Message 1
+Received: Hello from ROS 2! Message 2
+```
+
+## 12. Conclusion
+
+This project successfully demonstrates publisher-subscriber communication in ROS 2 using Python.
+
+The publisher periodically sends String messages through the `/skill_topic` topic, while the subscriber receives and displays the messages.
+
+Both nodes can be executed independently using `ros2 run` and simultaneously using a ROS 2 launch file.

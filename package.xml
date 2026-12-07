@@ -4,7 +4,7 @@
   <name>skill_lab_assignment</name>
   <version>0.0.0</version>
   <description>ROS 2 publisher and subscriber assignment</description>
-  <maintainer email="student@example.com">Student</maintainer>
+  <maintainer email="khathijanaimath@gmail.com">khathija nahimath</maintainer>
   <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
